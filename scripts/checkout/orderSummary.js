@@ -3,9 +3,8 @@ import {products,getProduct} from'../../data/products.js'
 import {formatCurrency} from'../utils/money.js'
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js'
 import { deliveryOptions,getDeliveryOption } from '../../data/deliveryOptions.js'
-const today = dayjs();
-const deliveryDate= today.add(7,'days');
-deliveryDate.format('dddd MMMM D');
+import { renderPaymentSummary } from './paymentSummary.js'
+
 export function renderOrderSummary(){
 let cartSummaryHTML='';
 cart.forEach((cartItem)=>{
@@ -94,11 +93,14 @@ document.querySelector('.js-order-summary').innerHTML =cartSummaryHTML;
 document.querySelectorAll('.js-delete-link').forEach((link)=>{
   link.addEventListener('click',()=>{
     const productId= link.dataset.productId;
-    removeFromCart(productId)
+    removeFromCart(productId);
     console.log(cart);
    const container= document.querySelector(
     `.js-cart-item-container-${productId}`);
     container.remove();
+    
+    renderPaymentSummary();
+
   });
 });
 document.querySelectorAll('.js-delivery-option').forEach((element)=>{
@@ -106,6 +108,7 @@ document.querySelectorAll('.js-delivery-option').forEach((element)=>{
     const {productId,deliveryOptionId}=element.dataset;
   updateDeliveryOption(productId,deliveryOptionId);
   renderOrderSummary();
+  renderPaymentSummary();
   });
 
 });
