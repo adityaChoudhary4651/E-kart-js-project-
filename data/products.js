@@ -32,7 +32,9 @@ class product{
   getPrice(){
   return `$ ${formatCurrency(this.priceCents)}`
   }
-  
+  extraInfoHTML(){
+    return '';
+  }
 }
 const product1= new product({
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
@@ -49,8 +51,19 @@ const product1= new product({
       "apparel"
     ]
   });
-console.log(product1);
 
+class clothing extends product{
+  sizeChartLink;
+  constructor(productDetails){
+  super(productDetails);
+  this.sizeChartLink= productDetails.sizeChartLink;
+  }
+  extraInfoHTML(){
+    return `
+    <a href="${this.sizeChartLink}" target="_blank">size chart</a>
+    `;
+  }
+}
 export const products = [
   {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
@@ -711,5 +724,8 @@ export const products = [
     ]
   }
 ].map((productDetails)=>{
+  if(productDetails.type==='clothing'){
+    return new clothing(productDetails);
+  }
  return new product(productDetails);
 });
