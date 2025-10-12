@@ -80,6 +80,8 @@ export function loadProductsFetch(){
      return new product(productDetails);
     });
     console.log('load products');
+  }).catch((error)=>{
+    console.error('An error occurred while loading products.', error);
   });
   return promise;
 
@@ -96,6 +98,10 @@ export function loadProductsFetch(){
 });
 console.log('load products');
  fun();
+  });
+
+  xhr.addEventListener('error',(error)=>{
+    console.error('An error occurred while loading products.');
   });
  xhr.open('GET','https://supersimplebackend.dev/products')
  xhr.send();
