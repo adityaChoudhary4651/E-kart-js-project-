@@ -1,0 +1,82 @@
+import { orders } from "../data/orders.js";
+import { formatCurrency } from "./utils/money.js";
+import { getProduct , products} from "../data/products.js";
+import { loadProductsFetch } from "../data/products.js";
+import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js'
+
+console.log('📦 All products loaded:', products.length);
+console.log('📦 Sample product:', products[0]);
+async function renderOrders(){
+  await loadProductsFetch();
+  const ordersGrid= document.querySelector('.orders-grid');  
+  ordersGrid.innerHTML='';
+  
+orders.forEach((order, index)=>{
+ let orderHTML=`
+        <div class="order-container">
+          
+          <div class="order-header">
+            <div class="order-header-left-section">
+              <div class="order-date">
+                <div class="order-header-label">Order Placed:</div>
+                <div>${dayjs(order.orderTime).format('MMMM D, YYYY')}</div>
+              </div>
+              <div class="order-total">
+                <div class="order-header-label">Total:</div>
+                <div>$${formatCurrency(order.totalCostCents)}</div>
+              </div>
+            </div>
+
+            <div class="order-header-right-section">
+              <div class="order-header-label">Order ID:</div>
+              <div>${order.id}</div>
+            </div>
+          </div>
+          
+      
+  `;
+
+  orderHTML+=`<div class="orders-details-grid">`;
+  order.products.forEach((orderProduct)=>{ 
+    const fullProduct= getProduct(orderProduct.productId);
+    if (!fullProduct) {
+  console.log('❌ Product not found:', orderProduct.productId);
+  return;
+    }
+    orderHTML+=`
+  <div class="order-details-grid">
+    <div class="product-image-container">
+      <img src="${fullProduct.image}">
+    </div>
+    <div class="product-details">
+      <div class="product-name">${fullProduct.name}</div>
+      <div class="product-delivery-date">Arriving on: ${dayjs(orderProduct.estimatedDeliveryTime).format('MMMM D, YYYY')}</div>
+      <div class="product-quantity">Quantity: ${orderProduct.quantity}</div>
+      <button class="buy-again-button button-primary">
+        <img class="buy-again-icon" src="images/icons/buy-again.png">
+        <span class="buy-again-message">Buy it again</span>
+      </button>
+    </div>
+    <div class="product-actions">
+      <a href="tracking.html">
+        <button class="track-package-button button-secondary">
+          Track package
+        </button>
+      </a>
+    </div>
+  </div>
+    `;
+
+  });
+   orderHTML += `</div></div>`; 
+   ordersGrid.innerHTML += orderHTML;
+ 
+  });
+  
+}
+renderOrders();
+// In order-page.js, add this at the top of renderOrders()
+console.log('Orders data:', orders);
+console.log('First order structure:', orders[0]);
+
+  
