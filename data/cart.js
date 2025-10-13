@@ -55,3 +55,15 @@ export function addToCart (productId){
     saveToStorage();
   }
   
+  export function updateCartQuantity(){
+    let cartQuantity=0;
+    cart.forEach((cartItem)=>{
+    cartQuantity+=cartItem.quantity;
+
+    });
+    
+    const updateCart= document.querySelector('.js-cart-quantity');
+    if(updateCart){
+      updateCart.innerHTML=cartQuantity;
+    }
+  }

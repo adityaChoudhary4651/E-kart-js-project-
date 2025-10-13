@@ -3,6 +3,7 @@ import { formatCurrency } from "./utils/money.js";
 import { getProduct , products} from "../data/products.js";
 import { loadProductsFetch } from "../data/products.js";
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js'
+import { addToCart, cart, updateCartQuantity} from "../data/cart.js";
 
 console.log('📦 All products loaded:', products.length);
 console.log('📦 Sample product:', products[0]);
@@ -52,7 +53,7 @@ orders.forEach((order, index)=>{
       <div class="product-name">${fullProduct.name}</div>
       <div class="product-delivery-date">Arriving on: ${dayjs(orderProduct.estimatedDeliveryTime).format('MMMM D, YYYY')}</div>
       <div class="product-quantity">Quantity: ${orderProduct.quantity}</div>
-      <button class="buy-again-button button-primary">
+      <button class="buy-again-button button-primary js-buy-again-button " data-product-id="${fullProduct.id}">
         <img class="buy-again-icon" src="images/icons/buy-again.png">
         <span class="buy-again-message">Buy it again</span>
       </button>
@@ -75,8 +76,34 @@ orders.forEach((order, index)=>{
   
 }
 renderOrders();
-// In order-page.js, add this at the top of renderOrders()
+
 console.log('Orders data:', orders);
 console.log('First order structure:', orders[0]);
+
+document.querySelector('.orders-grid').addEventListener("click",(event)=>{
+  if(event.target.closest('.js-buy-again-button')){
+    const buyButton=event.target.closest('.js-buy-again-button');
+    const productId= buyButton.dataset.productId;
+  
+    addToCart(productId);
+    console.log('Product added to cart:', productId);
+    updateCartQuantity();
+    sendFeedback(buyButton);
+  }
+
+});
+
+function sendFeedback (button){
+const realText= button.innerHTML;
+ button.innerHTML= 'product added 🎉';
+  button.style.backgroundColor = '#b58004ff';
+
+setTimeout(()=>{
+  button.innerHTML= realText;
+   button.style.backgroundColor = '';
+   window.location.href='checkout.html';
+},1000);
+
+}
 
   
