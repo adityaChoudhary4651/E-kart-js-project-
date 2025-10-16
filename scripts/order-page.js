@@ -7,7 +7,7 @@ import { addToCart, cart, updateCartQuantity} from "../data/cart.js";
 
 console.log('📦 All products loaded:', products.length);
 console.log('📦 Sample product:', products[0]);
-async function renderOrders(){
+ export async function renderOrders(){
   await loadProductsFetch();
   const ordersGrid= document.querySelector('.orders-grid');  
   ordersGrid.innerHTML='';
@@ -93,7 +93,7 @@ document.querySelector('.orders-grid').addEventListener("click",(event)=>{
 
 });
 
-function sendFeedback (button){
+export function sendFeedback (button){
 const realText= button.innerHTML;
  button.innerHTML= 'product added 🎉';
   button.style.backgroundColor = '#b58004ff';
