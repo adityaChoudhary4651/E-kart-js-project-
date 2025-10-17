@@ -1,46 +1,33 @@
 body {
-.background {
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-    min-height: 100vh;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  min-height: 100vh;
+  font-family: 'Roboto', Arial;
+  margin: 0;
+  padding: 0;
+  color: #2d3748;
 }
-}
-.amazon-logo {
-  height: 60px;
-  width: 100px;
-  margin-top: 0px;
-  background-color: black;
-}
+
 .main {
   max-width: 1100px;
-  padding-left: 30px;
-  padding-right: 30px;
-
-  margin-top: 140px;
-  margin-bottom: 100px;
-
-  /* margin-left: auto;
-     margin-right auto;
-     Is a trick for centering an element horizontally
-     without needing a container. */
+  padding: 30px;
+  margin-top: 100px;
+  margin-bottom: 50px;
   margin-left: auto;
   margin-right: auto;
 }
 
 .page-title {
   font-weight: 700;
-  font-size: 22px;
-  margin-bottom: 18px;
+  font-size: 28px;
+  margin-bottom: 30px;
+  color: #2d3748;
+  text-align: center;
 }
 
 .checkout-grid {
   display: grid;
-  /* Here, 1fr means the first column will take
-     up the remaining space in the grid. */
-  grid-template-columns: 1fr 350px;
-  column-gap: 12px;
-
-  /* Use align-items: start; to prevent the elements
-     in the grid from stretching vertically. */
+  grid-template-columns: 1fr 400px;
+  gap: 30px;
   align-items: start;
 }
 
@@ -54,170 +41,250 @@ body {
   }
 }
 
-.cart-item-container,
-.payment-summary {
-  border: 1px solid rgb(222, 222, 222);
-  border-radius: 4px;
-  padding: 18px;
+/* Order Summary Styles */
+.order-summary {
+  background: white;
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .cart-item-container {
-  margin-bottom: 12px;
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
 }
 
-.payment-summary {
-  padding-bottom: 5px;
-}
-
-@media (max-width: 1000px) {
-  .payment-summary {
-    /* grid-row: 1 means this element will be placed into row
-      1 in the grid. (Normally, the row that an element is
-      placed in is determined by the order of the elements in
-      the HTML. grid-row overrides this default ordering). */
-    grid-row: 1;
-    margin-bottom: 12px;
-  }
+.cart-item-container:hover {
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
 }
 
 .delivery-date {
-  color: rgb(0, 118, 0);
+  color: #38a169;
   font-weight: 700;
-  font-size: 19px;
-  margin-top: 5px;
-  margin-bottom: 22px;
+  font-size: 18px;
+  margin-top: 8px;
+  margin-bottom: 25px;
+  padding: 12px 0;
+  border-bottom: 2px solid #f7fafc;
 }
 
 .cart-item-details-grid {
   display: grid;
-  /* 100px 1fr 1fr; means the 2nd and 3rd column will
-     take up half the remaining space in the grid
-     (they will divide up the remaining space evenly). */
-  grid-template-columns: 100px 1fr 1fr;
-  column-gap: 25px;
+  grid-template-columns: 120px 1fr 1fr;
+  gap: 25px;
+  align-items: center;
 }
 
 @media (max-width: 1000px) {
   .cart-item-details-grid {
     grid-template-columns: 100px 1fr;
-    row-gap: 30px;
+    gap: 20px;
   }
 }
 
 .product-image {
   max-width: 100%;
   max-height: 120px;
+  border-radius: 8px;
+  object-fit: cover;
+}
 
-  /* margin-left: auto;
-     margin-right auto;
-     Is a trick for centering an element horizontally
-     without needing a container. */
-  margin-left: auto;
-  margin-right: auto;
+.product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .product-name {
   font-weight: 700;
-  margin-bottom: 8px;
-}
-
-.product-price {
-  color: rgb(177, 39, 4);
-  font-weight: 700;
+  font-size: 16px;
+  color: #2d3748;
   margin-bottom: 5px;
 }
 
-.product-quantity .link-primary {
-  margin-left: 3px;
+.product-price {
+  color: #667eea;
+  font-weight: 700;
+  font-size: 18px;
 }
 
-@media (max-width: 1000px) {
-  .delivery-options {
-    /* grid-column: 1 means this element will be placed
-       in column 1 in the grid. (Normally, the column that
-       an element is placed in is determined by the order
-       of the elements in the HTML. grid-column overrides
-       this default ordering).
-       
-       / span 2 means this element will take up 2 columns
-       in the grid (Normally, each element takes up 1
-       column in the grid). */
-    grid-column: 1 / span 2;
-  }
+.product-quantity {
+  color: #718096;
+  font-size: 14px;
+}
+
+.link-primary {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.link-primary:hover {
+  color: #5a6fd8;
+  text-decoration: underline;
+}
+
+.delivery-options {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 2px solid #f7fafc;
 }
 
 .delivery-options-title {
   font-weight: 700;
-  margin-bottom: 10px;
+  font-size: 16px;
+  margin-bottom: 15px;
+  color: #2d3748;
 }
 
 .delivery-option {
   display: grid;
   grid-template-columns: 24px 1fr;
-  margin-bottom: 12px;
+  gap: 12px;
+  margin-bottom: 15px;
+  padding: 12px;
+  border-radius: 8px;
+  transition: background 0.3s ease;
   cursor: pointer;
 }
 
+.delivery-option:hover {
+  background: #f7fafc;
+}
+
 .delivery-option-input {
-  margin-left: 0px;
+  margin: 0;
   cursor: pointer;
 }
 
 .delivery-option-date {
-  color: rgb(0, 118, 0);
-  font-weight: 500;
+  color: #38a169;
+  font-weight: 600;
   margin-bottom: 3px;
 }
 
 .delivery-option-price {
-  color: rgb(120, 120, 120);
-  font-size: 15px;
+  color: #718096;
+  font-size: 14px;
+}
+
+/* Payment Summary Styles */
+.payment-summary {
+  background: white;
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 120px;
 }
 
 .payment-summary-title {
   font-weight: 700;
-  font-size: 18px;
-  margin-bottom: 12px;
+  font-size: 20px;
+  margin-bottom: 20px;
+  color: #2d3748;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #f7fafc;
 }
 
 .payment-summary-row {
   display: grid;
-  /* 1fr auto; means the width of the 2nd column will be
-     determined by the elements inside the column (auto).
-     The 1st column will take up the remaining space. */
   grid-template-columns: 1fr auto;
-
   font-size: 15px;
-  margin-bottom: 9px;
+  margin-bottom: 12px;
+  padding: 8px 0;
 }
 
 .payment-summary-money {
   text-align: right;
+  font-weight: 500;
 }
 
-.subtotal-row .payment-summary-money {
-  border-top: 1px solid rgb(222, 222, 222);
-}
-
-.subtotal-row div {
-  padding-top: 9px;
+.subtotal-row {
+  border-top: 2px solid #f7fafc;
+  padding-top: 15px;
+  margin-top: 10px;
 }
 
 .total-row {
-  color: rgb(177, 39, 4);
+  color: #667eea;
   font-weight: 700;
   font-size: 18px;
-
-  border-top: 1px solid rgb(222, 222, 222);
-  padding-top: 18px;
+  border-top: 2px solid #e2e8f0;
+  padding-top: 20px;
+  margin-top: 15px;
 }
 
 .place-order-button {
   width: 100%;
-  padding-top: 12px;
-  padding-bottom: 12px;
-  border-radius: 8px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 20px;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
 
-  margin-top: 11px;
-  margin-bottom: 15px;
+.place-order-button:hover {
+  background: linear-gradient(135deg, #5a6fd8 0%, #6b4a8a 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.place-order-button:active {
+  transform: translateY(0);
+}
+
+/* Responsive Design */
+@media (max-width: 1000px) {
+  .payment-summary {
+    position: static;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .main {
+    padding: 20px;
+    margin-top: 90px;
+  }
+
+  .page-title {
+    font-size: 24px;
+  }
+
+  .cart-item-container {
+    padding: 20px;
+  }
+
+  .payment-summary {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main {
+    padding: 15px;
+  }
+
+  .cart-item-container {
+    padding: 15px;
+  }
+
+  .payment-summary {
+    padding: 20px;
+  }
 }

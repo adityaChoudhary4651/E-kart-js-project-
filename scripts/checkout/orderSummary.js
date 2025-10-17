@@ -90,6 +90,7 @@ function deliveryOptionsHTML(matchingProduct,cartItem){
   return html;
 }
 document.querySelector('.js-order-summary').innerHTML =cartSummaryHTML;
+
 document.querySelectorAll('.js-delete-link').forEach((link)=>{
   link.addEventListener('click',()=>{
     const productId= link.dataset.productId;
@@ -103,6 +104,7 @@ document.querySelectorAll('.js-delete-link').forEach((link)=>{
 
   });
 });
+
 document.querySelectorAll('.js-delivery-option').forEach((element)=>{
   element.addEventListener('click',()=>{
     const {productId,deliveryOptionId}=element.dataset;
@@ -111,5 +113,34 @@ document.querySelectorAll('.js-delivery-option').forEach((element)=>{
   renderPaymentSummary();
   });
 
+});
+
+document.querySelectorAll('.update-quantity-link').forEach((link) => {
+  link.addEventListener('click', () => {
+   
+    const quantityElement = link.closest('.product-quantity');
+    const productId = quantityElement.classList[1].replace('js-product-quantity-', '');
+    
+    console.log('🔄 Updating quantity for product:', productId);
+    
+  
+    const cartItem = cart.find(item => item.productId === productId);
+    
+    if (cartItem) {
+ 
+      cartItem.quantity += 1;
+      console.log('✅ New quantity:', cartItem.quantity);
+      
+      const quantityLabel = quantityElement.querySelector('.quantity-label');
+      quantityLabel.textContent = cartItem.quantity;
+    
+      renderPaymentSummary();
+      
+      link.textContent = 'Updated!';
+      setTimeout(() => {
+        link.textContent = 'Update';
+      }, 1000);
+    }
+  });
 });
 }
