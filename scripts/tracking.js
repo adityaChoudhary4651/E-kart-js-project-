@@ -6,19 +6,31 @@ import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js'
 
  async function renderTrackingInfo(){
   await loadProductsFetch();
+  const urlParams= new URLSearchParams(window.location.search);
+  const orderId= urlParams.get('orderId');
+   const productId = urlParams.get('productId');
+  if (!orderId) {
+    console.error('❌ No orderId found in URL');
+    return;
+  }
+  const order= orders.find(order=> order.id === orderId);
+  
+  if (!order){
+    console.error('❌ Order not found for ID:', orderId);
+    return;
+  }
+   const orderedProduct = order.products.find(p => p.productId === productId);
+  if (!orderedProduct) {
+    console.error('❌ Product not found in order:', productId);
+    return;
+  }
   const trackingInfo = document.querySelector('.order-tracking');
   trackingInfo.innerHTML='';
- console.log('Orders data:', orders);
-  console.log('First order:', orders[0]);
-  const firstOrder= orders[0];
-  console.log('First order products:', firstOrder.products);
-  
-  // ADD THIS CODE TO GET REAL PRODUCT DATA
-  const orderedProduct = firstOrder.products[0];
+    
   const product = getProduct(orderedProduct.productId);
   console.log('Found product:', product);
 
-   const deliveryDate = dayjs(firstOrder.estimatedDeliveryTime);
+   const deliveryDate = dayjs(orderedProduct.estimatedDeliveryTime);
   const formattedDate = deliveryDate.format('dddd, MMMM D');
 
   trackingInfo.innerHTML=`
@@ -27,7 +39,7 @@ import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js'
         </a>
 
         <div class="delivery-date">
-          Arriving on Monday, ${formattedDate}
+         ${formattedDate}
         </div>
 
         <div class="product-info">

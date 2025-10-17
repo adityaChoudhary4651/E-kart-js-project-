@@ -3,10 +3,9 @@ import { formatCurrency } from "./utils/money.js";
 import { getProduct , products} from "../data/products.js";
 import { loadProductsFetch } from "../data/products.js";
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js'
-import { addToCart, cart, updateCartQuantity} from "../data/cart.js";
+import { addToCart, cart, updateCartQuantity,clearCart } from "../data/cart.js";
 
-console.log('📦 All products loaded:', products.length);
-console.log('📦 Sample product:', products[0]);
+
  export async function renderOrders(){
   await loadProductsFetch();
   const ordersGrid= document.querySelector('.orders-grid');  
@@ -59,7 +58,7 @@ orders.forEach((order, index)=>{
       </button>
     </div>
     <div class="product-actions">
-      <a href="tracking.html">
+      <a href="tracking.html?orderId=${order.id}&productId=${orderProduct.productId}">
         <button class="track-package-button button-secondary">
           Track package
         </button>
@@ -75,22 +74,24 @@ orders.forEach((order, index)=>{
   });
   
 }
-renderOrders();
-
-console.log('Orders data:', orders);
-console.log('First order structure:', orders[0]);
-
-document.querySelector('.orders-grid').addEventListener("click",(event)=>{
-  if(event.target.closest('.js-buy-again-button')){
-    const buyButton=event.target.closest('.js-buy-again-button');
-    const productId= buyButton.dataset.productId;
+// Wait for DOM to be ready and products to be loaded
+document.addEventListener('DOMContentLoaded', async function() {
+  await renderOrders();
   
-    addToCart(productId);
-    console.log('Product added to cart:', productId);
-    updateCartQuantity();
-    sendFeedback(buyButton);
-  }
-
+  console.log('Orders data:', orders);
+  console.log('First order structure:', orders[0]);
+  
+  document.querySelector('.orders-grid').addEventListener("click",(event)=>{
+    if(event.target.closest('.js-buy-again-button')){
+      const buyButton=event.target.closest('.js-buy-again-button');
+      const productId= buyButton.dataset.productId;
+      
+      addToCart(productId);
+      console.log('Product added to cart:', productId);
+      updateCartQuantity();
+      sendFeedback(buyButton);
+    }  
+  });
 });
 
 export function sendFeedback (button){
@@ -101,6 +102,10 @@ const realText= button.innerHTML;
 setTimeout(()=>{
   button.innerHTML= realText;
    button.style.backgroundColor = '';
+   const productId = button.dataset.productId;
+   clearCart();
+    addToCart(productId);
+    updateCartQuantity();
    window.location.href='checkout.html';
 },1000);
 

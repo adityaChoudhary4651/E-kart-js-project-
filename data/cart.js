@@ -67,3 +67,7 @@ export function addToCart (productId){
       updateCart.innerHTML=cartQuantity;
     }
   }
+export function clearCart() {
+  cart = [];
+  saveToStorage();
+}
