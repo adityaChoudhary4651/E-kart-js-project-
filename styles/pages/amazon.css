@@ -1,3 +1,43 @@
+.amazon-logo {
+  height: 60px;
+  width: 100px;
+  margin-top: 0px;
+  background-color: black;
+}
+body {
+.background {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+}
+}
+amazon-header {
+  height: 80px;
+  padding-left: 30px;
+  padding-right: 30px;
+  background-color: rgb(231, 5, 5);
+
+  display: flex;
+  justify-content: center;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+}
+
+.card {
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+.amazon-logo {
+  height: 60px;
+  width: 100px;
+  margin-top: 0px;
+  background-color: black;
+}
 .main {
   margin-top: 60px;
 }

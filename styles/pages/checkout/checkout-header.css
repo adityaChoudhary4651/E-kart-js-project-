@@ -2,7 +2,13 @@
   height: 60px;
   padding-left: 30px;
   padding-right: 30px;
-  background-color: white;
+  background-color: rgb(1, 5, 9);
+  
+.checkout-header-middle-section {
+  color: #ffffff;
+  
+}
+
 
   display: flex;
   justify-content: center;

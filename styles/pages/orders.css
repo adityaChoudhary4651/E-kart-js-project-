@@ -1,9 +1,14 @@
 body {
-  font-family: Arial, sans-serif;
-  background-color: rgb(11, 2, 38);
-  color: rgb(255, 255, 255);
-  margin: 0;
-  padding: 0;
+.background {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+}
+}
+.amazon-logo {
+  height: 60px;
+  width: 100px;
+  margin-top: 0px;
+  background-color: black;
 }
 .main {
   max-width: 850px;
