@@ -1,193 +1,244 @@
 body {
-.background {
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-    min-height: 100vh;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  min-height: 100vh;
+  font-family: 'Roboto', Arial;
+  margin: 0;
+  padding: 0;
+  color: #2d3748;
 }
-}
-.amazon-logo {
-  height: 60px;
-  width: 100px;
-  margin-top: 0px;
-  background-color: black;
-}
-.main {
-  max-width: 850px;
-  margin-top: 90px;
-  margin-bottom: 100px;
-  padding-left: 20px;
-  padding-right: 20px;
 
-  /* margin-left: auto;
-     margin-right auto;
-     Is a trick for centering an element horizontally
-     without needing a container. */
+.main {
+  max-width: 900px;
+  margin-top: 100px;
+  margin-bottom: 50px;
+  padding: 0 20px;
   margin-left: auto;
   margin-right: auto;
 }
 
 .page-title {
   font-weight: 700;
-  font-size: 26px;
-  margin-bottom: 25px;
+  font-size: 32px;
+  margin-bottom: 30px;
+  color: #2d3748;
+  text-align: center;
 }
 
 .orders-grid {
   display: grid;
   grid-template-columns: 1fr;
-  row-gap: 50px;
+  gap: 30px;
+}
+
+/* Order Container Styles */
+.order-container {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.order-container:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
 }
 
 .order-header {
-  background-color: rgb(3, 80, 128);
-  border: 1px solid rgb(253, 253, 253);
-
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  padding: 20px 25px;
-  border-top-left-radius: 8px;
-  border-top-right-radius: 8px;
+  padding: 25px 30px;
 }
 
 .order-header-left-section {
   display: flex;
+  gap: 40px;
   flex-shrink: 0;
 }
 
 .order-header-label {
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 14px;
+  opacity: 0.9;
+  margin-bottom: 5px;
 }
 
-.order-date,
-.order-total {
-  margin-right: 45px;
+.order-date div:last-child,
+.order-total div:last-child {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.order-total div:last-child {
+  color: #ffd93d;
 }
 
 .order-header-right-section {
-  flex-shrink: 1;
+  text-align: right;
+}
+
+.order-header-right-section .order-header-label {
+  margin-bottom: 5px;
+}
+
+.order-header-right-section div:last-child {
+  font-size: 12px;
+  opacity: 0.8;
+  font-family: monospace;
 }
 
 @media (max-width: 575px) {
   .order-header {
     flex-direction: column;
     align-items: start;
-    line-height: 23px;
-    padding: 15px;
+    gap: 15px;
+    padding: 20px;
   }
 
   .order-header-left-section {
     flex-direction: column;
-  }
-
-  .order-header-label {
-    margin-right: 5px;
-  }
-
-  .order-date,
-  .order-total {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    margin-right: 0;
+    gap: 15px;
   }
 
   .order-header-right-section {
-    display: grid;
-    grid-template-columns: auto 1fr;
+    text-align: left;
   }
 }
 
+/* Order Details Grid */
 .order-details-grid {
-  padding: 40px 25px;
-  border: 1px solid rgb(213, 213, 217);
-  border-top: none;
-  border-bottom-left-radius: 8px;
-  border-bottom-right-radius: 8px;
-
+  padding: 30px;
   display: grid;
-  grid-template-columns: 110px 1fr 220px;
-  column-gap: 35px;
-  row-gap: 60px;
-  align-items: center;
+  grid-template-columns: 120px 1fr 200px;
+  gap: 30px;
+  align-items: start;
 }
 
 @media (max-width: 800px) {
   .order-details-grid {
-    grid-template-columns: 110px 1fr;
-    row-gap: 0;
-    padding-bottom: 8px;
+    grid-template-columns: 120px 1fr;
+    gap: 20px;
+    padding: 25px;
   }
 }
 
 @media (max-width: 450px) {
   .order-details-grid {
     grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 20px;
   }
 }
 
+/* Product Image */
 .product-image-container {
   text-align: center;
 }
 
 .product-image-container img {
-  max-width: 110px;
-  max-height: 110px;
+  max-width: 100%;
+  max-height: 120px;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Product Details */
+.product-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .product-name {
   font-weight: 700;
-  margin-bottom: 5px;
+  font-size: 16px;
+  color: #2d3748;
+  line-height: 1.4;
 }
 
 .product-delivery-date {
-  margin-bottom: 3px;
+  color: #38a169;
+  font-weight: 600;
+  font-size: 14px;
 }
 
 .product-quantity {
-  margin-bottom: 8px;
+  color: #718096;
+  font-size: 14px;
 }
 
+/* Buttons */
 .buy-again-button {
-  font-size: 15px;
-  width: 140px;
-  height: 36px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 12px 20px;
   border-radius: 8px;
-
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 160px;
+  margin-top: 10px;
+  box-shadow: 0 2px 10px rgba(102, 126, 234, 0.3);
+}
+
+.buy-again-button:hover {
+  background: linear-gradient(135deg, #5a6fd8 0%, #6b4a8a 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
 }
 
 .buy-again-icon {
-  width: 25px;
-  margin-right: 15px;
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  filter: brightness(0) invert(1);
 }
 
+/* Product Actions */
 .product-actions {
   align-self: start;
 }
 
 .track-package-button {
   width: 100%;
-  font-size: 15px;
-  padding: 8px;
-   color: #eeea0c;
-    background-color: #ac0909;
+  background: white;
+  color: #667eea;
+  border: 2px solid #667eea;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
 
+.track-package-button:hover {
+  background: #667eea;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+/* Responsive adjustments for buttons */
 @media (max-width: 800px) {
   .buy-again-button {
-    margin-bottom: 10px;
+    width: 140px;
+    margin-bottom: 15px;
   }
 
   .product-actions {
-    /* grid-column: 2 means this element will be placed
-       in column 2 in the grid. (Normally, the column that
-       an element is placed in is determined by the order
-       of the elements in the HTML. grid-column overrides
-       this default ordering). */
     grid-column: 2;
-    margin-bottom: 30px;
+    margin-bottom: 20px;
   }
 
   .track-package-button {
@@ -198,7 +249,7 @@ body {
 @media (max-width: 450px) {
   .product-image-container {
     text-align: center;
-    margin-bottom: 25px;
+    margin-bottom: 15px;
   }
 
   .product-image-container img {
@@ -220,15 +271,50 @@ body {
   }
 
   .product-actions {
-    /* grid-column: auto; undos grid-column: 2; from above.
-       This element will now be placed in its normal column
-       in the grid. */
     grid-column: auto;
-    margin-bottom: 70px;
+    margin-bottom: 30px;
   }
 
   .track-package-button {
     width: 100%;
-    padding: 12px;
+    padding: 14px;
   }
+}
+
+/* Empty state styling */
+.no-orders {
+  text-align: center;
+  padding: 60px 20px;
+  color: #718096;
+}
+
+.no-orders h3 {
+  font-size: 24px;
+  margin-bottom: 10px;
+  color: #2d3748;
+}
+
+.no-orders p {
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.shop-now-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.shop-now-button:hover {
+  background: linear-gradient(135deg, #5a6fd8 0%, #6b4a8a 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
 }
