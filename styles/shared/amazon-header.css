@@ -91,12 +91,12 @@
 .amazon-logo {
   width: 140px;
   height: 40px;
-  filter: brightness(0) invert(1) drop-shadow(0 0 10px rgba(147, 51, 234, 0.5));
   transition: all 0.4s ease;
+  object-fit: contain;
 }
 
 .header-link:hover .amazon-logo {
-  filter: brightness(0) invert(1) drop-shadow(0 0 20px rgba(236, 72, 153, 0.7));
+  filter: drop-shadow(0 0 20px rgba(236, 72, 153, 0.7));
 }
 
 .amazon-mobile-logo {
